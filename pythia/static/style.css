@@ -1,5 +1,4 @@
 :root { --accent: #a78bfa; }
-@media (prefers-color-scheme: light) { :root { --accent: #6d4fd6; } }
 .page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
 .panel, .stat { min-width: 0; }
 .panel__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: .6rem; }
