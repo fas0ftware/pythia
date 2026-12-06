@@ -1,7 +1,7 @@
 # Pythia
 
 [![CI](https://github.com/fas0ftware/pythia/actions/workflows/ci.yml/badge.svg)](https://github.com/fas0ftware/pythia/actions/workflows/ci.yml)
-![Version](https://img.shields.io/badge/version-0.4.0-blue)
+![Version](https://img.shields.io/badge/version-0.5.0-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 
@@ -113,6 +113,12 @@ health, and *pause 5 min / 1 h* for when a site breaks. `GET /api/summary` gives
 counts as JSON, and the same summary is written to `~/.local/state/pythia/status.json`
 every 30 seconds for dashboards such as [Olympos](https://github.com/fas0ftware/olympos).
 
+**One device's queries:** pick it in the menu above *Recent queries* (or click ⊕ next to it
+under *Devices*). Each device keeps its own last 100 queries, so a quiet tablet's lookups are
+still there after a busy laptop has filled the shared list; `GET /api/device?client=ADDR`
+gives the same list as JSON. Up to 64 devices; the one heard from least recently is dropped
+first. Memory only, like the shared list.
+
 The hourly and daily counts are kept in `history.json` next to the status file (31 days,
 counts only), so the charts survive a restart.
 
@@ -210,7 +216,7 @@ truncated over UDP and retried over TCP by `dig`; `NXDOMAIN` and `ANY`.
 - ~~Encrypted upstream (DNS over TLS) so the provider cannot read the names.~~ Done in 0.2.
 - ~~Per-device rules (stricter for a child's tablet) and schedules.~~ Done in 0.3 (profiles with a bedtime).
 - ~~History on disk: blocked per day for a month.~~ Done in 0.4 (and `pythia demo`).
-- Recent queries per device: pick a device and see only its queries.
+- ~~Recent queries per device: pick a device and see only its queries.~~ Done in 0.5.
 
 ## License
 
