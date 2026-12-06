@@ -32,11 +32,21 @@ def create_app(p: Pythia, refresh_lists=None) -> App:
                 "clients": st.clients.most_common(20),
                 "recent": [e.__dict__ for e in reversed(st.recent)][:150],
                 "log_queries": st.log_queries,
+                "devices": list(reversed(st.by_device)),
             }
         data["summary"] = p.summary()
         data["allow"] = sorted(p.lists.allow)
         data["block"] = sorted(p.lists.custom_block)
         return data
+
+    @app.get("/api/device")
+    def device(query):
+        client = query.get("client", "")
+        if not client or len(client) > 64:
+            raise HttpError(400, "client: a device address")
+        with p.stats_lock:
+            return {"client": client, "recent": p.stats.device(client), "log_queries": p.stats.log_queries,
+                    "queries": p.stats.clients.get(client, 0)}
 
     @app.post("/api/pause")
     def pause(body):

@@ -49,7 +49,8 @@
       <div class="panel__head">
         <h2 class="panel__title">Recent queries</h2>
         <div class="row filters">
-          <input type="text" id="filter" placeholder="filter by name or device" aria-label="Filter">
+          <select id="device" aria-label="Device"><option value="">all devices</option></select>
+          <input type="text" id="filter" placeholder="filter by name" aria-label="Filter">
           <select id="only" aria-label="Result"><option value="">all</option><option>blocked</option><option>forwarded</option><option>cached</option><option>error</option><option>refused</option></select>
         </div>
       </div>

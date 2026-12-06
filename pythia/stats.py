@@ -18,6 +18,8 @@ from pathlib import Path
 HOURS = 24
 DAYS = 31          # daily counts kept on disk
 TOP_LIMIT = 5000   # distinct names remembered for the "top" lists
+PER_DEVICE = 100   # recent queries kept for each device, so a quiet one is not pushed out by a busy one
+DEVICES = 64       # devices with their own list (the least recently heard one goes first)
 KEPT = ("queries", "blocked", "cached", "forwarded", "refused", "error")
 
 
@@ -38,6 +40,7 @@ class Stats:
         self.started = clock()
         self.log_queries = log_queries
         self.recent: deque[Entry] = deque(maxlen=recent)
+        self.by_device: dict[str, deque[Entry]] = {}   # insertion order = least recently heard first
         self.totals = Counter()
         self.hourly: dict[int, Counter] = {}
         self.top_blocked = Counter()
@@ -63,7 +66,20 @@ class Stats:
         if top is not None and name and (name in top or len(top) < TOP_LIMIT):
             top[name] += 1
         if self.log_queries:
-            self.recent.append(Entry(now, client, name, qtype, result, rule, round(ms, 1)))
+            self.remember(Entry(now, client, name, qtype, result, rule, round(ms, 1)))
+
+    def remember(self, entry: Entry) -> None:
+        """Add to the recent list and to the device's own list."""
+        self.recent.append(entry)
+        mine = self.by_device.pop(entry.client, None) or deque(maxlen=PER_DEVICE)
+        mine.append(entry)
+        self.by_device[entry.client] = mine
+        while len(self.by_device) > DEVICES:
+            del self.by_device[next(iter(self.by_device))]
+
+    def device(self, client: str) -> list[dict]:
+        """One device's recent queries, newest first (empty when logging is off)."""
+        return [e.__dict__ for e in reversed(self.by_device.get(client, ()))]
 
     @staticmethod
     def _date(t: float) -> str:

@@ -72,7 +72,7 @@ def build(now: float | None = None, seed: int = 7) -> Pythia:
     for k in range(60):
         blocked = rnd.random() < 0.3
         name = rnd.choice(BLOCKED if blocked else ALLOWED)
-        stats.recent.append(Entry(now - (60 - k) * 7, rnd.choice(DEVICES), name, rnd.choice(["A", "AAAA", "HTTPS"]),
+        stats.remember(Entry(now - (60 - k) * 7, rnd.choice(DEVICES), name, rnd.choice(["A", "AAAA", "HTTPS"]),
                                   "blocked" if blocked else rnd.choice(["forwarded", "cached"]),
                                   "stevenblack" if blocked else "", 0.0 if blocked else round(rnd.uniform(0, 40), 1)))
 

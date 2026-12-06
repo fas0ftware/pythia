@@ -680,3 +680,36 @@ def test_demo_is_fictional_and_consistent():
     assert p.profile_for("192.168.1.40").name == "tablet"
     import shutil
     shutil.rmtree(p.s.data_dir)
+
+
+def test_each_device_keeps_its_own_recent_queries(monkeypatch):
+    from pythia import stats as stats_mod
+    monkeypatch.setattr(stats_mod, "DEVICES", 3)
+    st = Stats(recent=5)
+    st.record("192.168.1.9", "quiet.example", "A", "forwarded")
+    for i in range(20):                                     # a busy device fills the shared list
+        st.record("192.168.1.5", f"n{i}.example", "A", "blocked")
+    assert all(e.client == "192.168.1.5" for e in st.recent)
+    assert [e["name"] for e in st.device("192.168.1.9")] == ["quiet.example"]
+    assert st.device("192.168.1.5")[0]["name"] == "n19.example", "newest first"
+    for ip in ("192.168.1.20", "192.168.1.21"):
+        st.record(ip, "x.example", "A", "cached")
+    assert st.device("192.168.1.9") == [], "the least recently heard device goes when there are too many"
+    assert list(st.by_device) == ["192.168.1.5", "192.168.1.20", "192.168.1.21"]
+    assert st.device("10.0.0.1") == []
+
+    off = Stats(log_queries=False)
+    off.record("192.168.1.9", "quiet.example", "A", "forwarded")
+    assert off.device("192.168.1.9") == [] and not off.by_device
+
+
+def test_dashboard_device_queries(web):
+    port, p, _ = web
+    status, state = call(port, "/api/state")
+    assert state["devices"] == ["127.0.0.1"]
+    status, d = call(port, "/api/device?client=127.0.0.1")
+    assert status == 200 and d["recent"][0]["name"] == "x.ads.example.com" and d["queries"] == 1
+    assert call(port, "/api/device?client=10.9.9.9")[1]["recent"] == []
+    assert call(port, "/api/device")[0] == 400
+    assert call(port, "/api/device?client=" + "1" * 65)[0] == 400
+    assert call(port, "/api/device?client=127.0.0.1", host="evil.example")[0] == 403

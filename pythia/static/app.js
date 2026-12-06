@@ -2,6 +2,7 @@
 "use strict";
 
 let current = null;
+let deviceRows = null;   // the chosen device's own recent list (kept per device on the server)
 const badge = (text, kind) => el("span", { class: `badge${kind ? ` badge--${kind}` : ""}` }, text);
 const RESULT = { blocked: "bad", forwarded: "good", cached: "accent", error: "warn", refused: "warn" };
 
@@ -76,6 +77,34 @@ function renderRecent(rows, logging) {
   )));
 }
 
+function renderDevices(devices) {
+  const sel = $("#device");
+  const chosen = sel.value;
+  const names = chosen && !devices.includes(chosen) ? [chosen, ...devices] : devices;
+  sel.replaceChildren(el("option", { value: "" }, "all devices"), ...names.map((d) => el("option", { value: d }, d)));
+  sel.value = chosen;
+}
+
+async function loadDevice() {
+  const client = $("#device").value;
+  if (!client) { deviceRows = null; if (current) renderRecent(current.recent, current.log_queries); return; }
+  try {
+    const d = await api(`/api/device?client=${encodeURIComponent(client)}`);
+    if ($("#device").value !== client) return;     // changed while loading
+    deviceRows = d.recent;
+    renderRecent(d.recent, d.log_queries);
+  } catch (err) {
+    toast(`Could not load ${client}: ${err.message}`);
+  }
+}
+
+function pickDevice(client) {
+  if (![...$("#device").options].some((o) => o.value === client)) $("#device").append(el("option", { value: client }, client));
+  $("#device").value = client;
+  loadDevice();
+  $("#recent").closest("section").scrollIntoView({ behavior: "smooth" });
+}
+
 function renderRules(allow, block) {
   const list = (id, items, kind) => $(id).replaceChildren(...(items.length ? items.map((d) => el("li", {}, d,
     el("button", { class: "rule-x", title: `remove ${d}`, onclick: () => rule(kind, d, true) }, "×"))) : [el("li", { class: "muted" }, "none")]));
@@ -112,8 +141,9 @@ function render(data) {
     : "no days recorded yet";
   toplist("#top-blocked", data.top_blocked, "allow", (d) => rule("allow", d));
   toplist("#top-allowed", data.top_allowed, "block", (d) => rule("block", d));
-  toplist("#clients", data.clients);
-  renderRecent(data.recent, data.log_queries);
+  toplist("#clients", data.clients, "show queries of", pickDevice);
+  renderDevices(data.devices || []);
+  if ($("#device").value) loadDevice(); else renderRecent(data.recent, data.log_queries);
   renderRules(data.allow, data.block);
   renderLists(s);
 }
@@ -156,7 +186,8 @@ document.addEventListener("DOMContentLoaded", () => {
     $("#verdict").textContent = !v || !v.domain ? "" : v.blocked ? `${v.domain} is blocked (by ${v.rule})` : `${v.domain} is allowed${v.rule ? ` (your rule ${v.rule})` : ""}`;
   });
   $("#update").addEventListener("click", async () => { await api("/api/update-lists", {}); toast("Updating lists in the background…"); });
-  for (const id of ["#filter", "#only"]) $(id).addEventListener("input", () => current && renderRecent(current.recent, current.log_queries));
+  for (const id of ["#filter", "#only"]) $(id).addEventListener("input", () => current && renderRecent(deviceRows || current.recent, current.log_queries));
+  $("#device").addEventListener("change", loadDevice);
   load();
   setInterval(load, 10000);
 });
