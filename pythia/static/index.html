@@ -1,10 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pythia</title>
   <link rel="icon" href="/static/pythia.svg" type="image/svg+xml">
+  <meta name="color-scheme" content="light dark">
+  <!-- Apply the saved or system theme before first paint (no flash) -->
+  <script src="/static/theme.js"></script>
   <link rel="stylesheet" href="/static/base.css">
   <link rel="stylesheet" href="/static/style.css">
   <script src="/static/ui.js" defer></script>
@@ -23,6 +26,7 @@
       <button class="btn btn--small" type="button" data-minutes="60">Pause 1 h</button>
       <button class="btn btn--small btn--primary" type="button" data-minutes="0" id="resume" hidden>Resume blocking</button>
     </div>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode"><span class="theme-toggle__label">Dark</span></button>
   </header>
 
   <main class="page">

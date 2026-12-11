@@ -1,4 +1,4 @@
-:root { --accent: #a78bfa; }
+/* Monochrome: colours come from base.css (light + dark). */
 .page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
 .panel, .stat { min-width: 0; }
 .panel__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: .6rem; }
@@ -11,8 +11,8 @@
 .stat__sub { color: var(--muted); font-size: .8rem; margin-top: .15rem; }
 .chart { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; align-items: end; height: 120px; }
 .chart .col { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
-.chart .q { background: color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 3px 3px 0 0; }
-.chart .b { background: var(--accent); }
+.chart .q { background: var(--g1); border-radius: 3px 3px 0 0; }
+.chart .b { background: var(--text); }
 .toplist { margin: 0; padding-left: 1.4rem; font-size: .88rem; display: grid; gap: .2rem; }
 .toplist li { overflow-wrap: anywhere; }
 .toplist .n { color: var(--muted); font-family: var(--mono); margin-left: .4rem; }

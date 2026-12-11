@@ -47,7 +47,7 @@ function renderChart(target, series, label) {
     col.append(q, b);
     return col;
   }));
-  $("#legend").textContent = "light: allowed · dark: blocked";
+  $("#legend").textContent = "grey: allowed · solid: blocked";
 }
 
 function toplist(id, rows, actionLabel, action) {
