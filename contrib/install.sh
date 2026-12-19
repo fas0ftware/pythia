@@ -12,7 +12,7 @@ state="$HOME/.local/state/pythia"
 
 mkdir -p "$lib" "$data" "$state" "$(dirname "$conf")"
 rm -rf "$lib/pythia"
-cp -r "$here/pythia" "$lib/pythia"
+cp -R "$here/pythia" "$lib/pythia"
 find "$lib" -name __pycache__ -type d -prune -exec rm -rf {} +
 if [ ! -e "$conf" ]; then
     cp "$here/pythia.example.toml" "$conf"
