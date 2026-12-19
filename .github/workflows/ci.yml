@@ -56,3 +56,5 @@ jobs:
           python-version: "3.13"
       - run: pip install bandit
       - run: bandit -q -r pythia
+      - name: Shell scripts (shellcheck)
+        run: shellcheck -S warning contrib/install.sh
