@@ -76,7 +76,10 @@ class App:
                 for key, value in (headers or {}).items():
                     self.send_header(key, value)
                 self.end_headers()
-                self.wfile.write(data)
+                try:
+                    self.wfile.write(data)
+                except (BrokenPipeError, ConnectionResetError):
+                    pass   # the tab was closed or reloaded mid-answer: nothing to report
 
             def dispatch(self, method, arg):
                 path = urlsplit(self.path).path
