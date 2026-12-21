@@ -1,47 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="955" height="774" viewBox="0 0 955 774">
+<svg xmlns="http://www.w3.org/2000/svg" width="955" height="1008" viewBox="0 0 955 1008">
 <rect width="100%" height="100%" rx="10" fill="#0d1117" stroke="#30363d"/>
 <rect width="100%" height="32" rx="10" fill="#161b22"/><rect y="22" width="100%" height="10" fill="#161b22"/>
 <circle cx="18" cy="16" r="6" fill="#ff5f56"/><circle cx="38" cy="16" r="6" fill="#ffbd2e"/><circle cx="58" cy="16" r="6" fill="#27c93f"/>
 <text x="477" y="21" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" text-anchor="middle">pythia — tests</text>
 <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13">
 <text x="14" y="56" fill="#58a6ff">$ python -m pytest -v</text>
-<text x="14" y="74" fill="#3fb950">tests/test_pythia.py::test_parse_and_blocked_answers PASSED              [  2%]</text>
-<text x="14" y="92" fill="#3fb950">tests/test_pythia.py::test_malformed_queries[] PASSED                    [  5%]</text>
-<text x="14" y="110" fill="#3fb950">tests/test_pythia.py::test_malformed_queries[\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00] PASSED [  8%]</text>
-<text x="14" y="128" fill="#e6edf3">tests/test_pythia.py::test_malformed_queries[\x00\x01\x80\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01] ...</text>
-<text x="14" y="146" fill="#e6edf3">tests/test_pythia.py::test_malformed_queries[\x00\x01\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01] ...</text>
-<text x="14" y="164" fill="#3fb950">tests/test_pythia.py::test_malformed_queries[\x00\x01\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x05ab] PASSED [ 16%]</text>
-<text x="14" y="182" fill="#e6edf3">tests/test_pythia.py::test_malformed_queries[\x00\x01\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\xc0\x0c\x00\x01\x00\x...</text>
-<text x="14" y="200" fill="#3fb950">tests/test_pythia.py::test_malformed_queries[packet6] PASSED             [ 21%]</text>
-<text x="14" y="218" fill="#3fb950">tests/test_pythia.py::test_ttl_offsets_and_aging PASSED                  [ 24%]</text>
-<text x="14" y="236" fill="#3fb950">tests/test_pythia.py::test_parse_list_formats PASSED                     [ 27%]</text>
-<text x="14" y="254" fill="#3fb950">tests/test_pythia.py::test_verdict_most_specific_wins PASSED             [ 29%]</text>
-<text x="14" y="272" fill="#3fb950">tests/test_pythia.py::test_refresh_keeps_old_copy_on_bad_download PASSED [ 32%]</text>
-<text x="14" y="290" fill="#3fb950">tests/test_pythia.py::test_download_rejects_small_lists PASSED           [ 35%]</text>
-<text x="14" y="308" fill="#3fb950">tests/test_pythia.py::test_cache_ttl_and_aging PASSED                    [ 37%]</text>
-<text x="14" y="326" fill="#3fb950">tests/test_pythia.py::test_rate_limiter PASSED                           [ 40%]</text>
-<text x="14" y="344" fill="#3fb950">tests/test_pythia.py::test_config PASSED                                 [ 43%]</text>
-<text x="14" y="362" fill="#3fb950">tests/test_pythia.py::test_handle_paths PASSED                           [ 45%]</text>
-<text x="14" y="380" fill="#3fb950">tests/test_pythia.py::test_upstream_failures_and_spoofed_answers PASSED  [ 48%]</text>
-<text x="14" y="398" fill="#3fb950">tests/test_pythia.py::test_udp_tcp_and_real_upstream_protocol PASSED     [ 51%]</text>
-<text x="14" y="416" fill="#3fb950">tests/test_pythia.py::test_dashboard_rules_pause_and_guards PASSED       [ 54%]</text>
-<text x="14" y="434" fill="#3fb950">tests/test_pythia.py::test_home_detection PASSED                         [ 56%]</text>
-<text x="14" y="452" fill="#3fb950">tests/test_pythia.py::test_away_from_home_serves_only_this_machine PASSED [ 59%]</text>
-<text x="14" y="470" fill="#3fb950">tests/test_pythia.py::test_flood_limits PASSED                           [ 62%]</text>
-<text x="14" y="488" fill="#3fb950">tests/test_pythia.py::test_answers_respect_the_clients_udp_size PASSED   [ 64%]</text>
-<text x="14" y="506" fill="#3fb950">tests/test_pythia.py::test_tcp_connection_cap PASSED                     [ 67%]</text>
-<text x="14" y="524" fill="#3fb950">tests/test_pythia.py::test_config_upstreams PASSED                       [ 70%]</text>
-<text x="14" y="542" fill="#3fb950">tests/test_pythia.py::test_dns_over_tls_pipelining_and_verification PASSED [ 72%]</text>
-<text x="14" y="560" fill="#3fb950">tests/test_pythia.py::test_tls_upstream_never_falls_back_to_plain PASSED [ 75%]</text>
-<text x="14" y="578" fill="#3fb950">tests/test_pythia.py::test_serve_starts PASSED                           [ 78%]</text>
-<text x="14" y="596" fill="#3fb950">tests/test_pythia.py::test_tls_reconnects_after_the_server_closes_an_idle_connection PASSED [ 81%]</text>
-<text x="14" y="614" fill="#3fb950">tests/test_pythia.py::test_profile_parsing_and_decisions PASSED          [ 83%]</text>
-<text x="14" y="632" fill="#3fb950">tests/test_pythia.py::test_profiles_in_the_server PASSED                 [ 86%]</text>
-<text x="14" y="650" fill="#3fb950">tests/test_pythia.py::test_daily_history_survives_a_restart PASSED       [ 89%]</text>
-<text x="14" y="668" fill="#3fb950">tests/test_pythia.py::test_server_writes_and_reloads_history PASSED      [ 91%]</text>
-<text x="14" y="686" fill="#3fb950">tests/test_pythia.py::test_demo_is_fictional_and_consistent PASSED       [ 94%]</text>
-<text x="14" y="704" fill="#3fb950">tests/test_pythia.py::test_each_device_keeps_its_own_recent_queries PASSED [ 97%]</text>
-<text x="14" y="722" fill="#3fb950">tests/test_pythia.py::test_dashboard_device_queries PASSED               [100%]</text>
-<text x="14" y="740" fill="#e6edf3"></text>
-<text x="14" y="758" fill="#3fb950">============================== 37 passed in 2.45s ==============================</text>
+<text x="14" y="74" fill="#e6edf3">============================= test session starts ==============================</text>
+<text x="14" y="92" fill="#e6edf3">platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- .venv/bin/python</text>
+<text x="14" y="110" fill="#e6edf3">rootdir: /run/media/z/Z/Software/pythia</text>
+<text x="14" y="128" fill="#e6edf3">configfile: pyproject.toml</text>
+<text x="14" y="146" fill="#e6edf3">collecting ... collected 44 items</text>
+<text x="14" y="164" fill="#e6edf3"></text>
+<text x="14" y="182" fill="#3fb950">tests/test_pythia.py::test_parse_and_blocked_answers PASSED              [  2%]</text>
+<text x="14" y="200" fill="#3fb950">tests/test_pythia.py::test_malformed_queries[] PASSED                    [  4%]</text>
+<text x="14" y="218" fill="#3fb950">tests/test_pythia.py::test_malformed_queries[\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00] PASSED [  6%]</text>
+<text x="14" y="236" fill="#e6edf3">tests/test_pythia.py::test_malformed_queries[\x00\x01\x80\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01] ...</text>
+<text x="14" y="254" fill="#e6edf3">tests/test_pythia.py::test_malformed_queries[\x00\x01\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x01] ...</text>
+<text x="14" y="272" fill="#3fb950">tests/test_pythia.py::test_malformed_queries[\x00\x01\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x05ab] PASSED [ 13%]</text>
+<text x="14" y="290" fill="#e6edf3">tests/test_pythia.py::test_malformed_queries[\x00\x01\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\xc0\x0c\x00\x01\x00\x...</text>
+<text x="14" y="308" fill="#3fb950">tests/test_pythia.py::test_malformed_queries[packet6] PASSED             [ 18%]</text>
+<text x="14" y="326" fill="#3fb950">tests/test_pythia.py::test_ttl_offsets_and_aging PASSED                  [ 20%]</text>
+<text x="14" y="344" fill="#3fb950">tests/test_pythia.py::test_parse_list_formats PASSED                     [ 22%]</text>
+<text x="14" y="362" fill="#3fb950">tests/test_pythia.py::test_verdict_most_specific_wins PASSED             [ 25%]</text>
+<text x="14" y="380" fill="#3fb950">tests/test_pythia.py::test_refresh_keeps_old_copy_on_bad_download PASSED [ 27%]</text>
+<text x="14" y="398" fill="#3fb950">tests/test_pythia.py::test_download_rejects_small_lists PASSED           [ 29%]</text>
+<text x="14" y="416" fill="#3fb950">tests/test_pythia.py::test_cache_ttl_and_aging PASSED                    [ 31%]</text>
+<text x="14" y="434" fill="#3fb950">tests/test_pythia.py::test_rate_limiter PASSED                           [ 34%]</text>
+<text x="14" y="452" fill="#3fb950">tests/test_pythia.py::test_config PASSED                                 [ 36%]</text>
+<text x="14" y="470" fill="#3fb950">tests/test_pythia.py::test_handle_paths PASSED                           [ 38%]</text>
+<text x="14" y="488" fill="#3fb950">tests/test_pythia.py::test_upstream_failures_and_spoofed_answers PASSED  [ 40%]</text>
+<text x="14" y="506" fill="#3fb950">tests/test_pythia.py::test_udp_tcp_and_real_upstream_protocol PASSED     [ 43%]</text>
+<text x="14" y="524" fill="#3fb950">tests/test_pythia.py::test_dashboard_rules_pause_and_guards PASSED       [ 45%]</text>
+<text x="14" y="542" fill="#3fb950">tests/test_pythia.py::test_home_detection PASSED                         [ 47%]</text>
+<text x="14" y="560" fill="#3fb950">tests/test_pythia.py::test_away_from_home_serves_only_this_machine PASSED [ 50%]</text>
+<text x="14" y="578" fill="#3fb950">tests/test_pythia.py::test_flood_limits PASSED                           [ 52%]</text>
+<text x="14" y="596" fill="#3fb950">tests/test_pythia.py::test_answers_respect_the_clients_udp_size PASSED   [ 54%]</text>
+<text x="14" y="614" fill="#3fb950">tests/test_pythia.py::test_tcp_connection_cap PASSED                     [ 56%]</text>
+<text x="14" y="632" fill="#3fb950">tests/test_pythia.py::test_config_upstreams PASSED                       [ 59%]</text>
+<text x="14" y="650" fill="#3fb950">tests/test_pythia.py::test_dns_over_tls_pipelining_and_verification PASSED [ 61%]</text>
+<text x="14" y="668" fill="#3fb950">tests/test_pythia.py::test_tls_upstream_never_falls_back_to_plain PASSED [ 63%]</text>
+<text x="14" y="686" fill="#3fb950">tests/test_pythia.py::test_serve_starts PASSED                           [ 65%]</text>
+<text x="14" y="704" fill="#3fb950">tests/test_pythia.py::test_tls_reconnects_after_the_server_closes_an_idle_connection PASSED [ 68%]</text>
+<text x="14" y="722" fill="#3fb950">tests/test_pythia.py::test_profile_parsing_and_decisions PASSED          [ 70%]</text>
+<text x="14" y="740" fill="#3fb950">tests/test_pythia.py::test_profiles_in_the_server PASSED                 [ 72%]</text>
+<text x="14" y="758" fill="#3fb950">tests/test_pythia.py::test_daily_history_survives_a_restart PASSED       [ 75%]</text>
+<text x="14" y="776" fill="#3fb950">tests/test_pythia.py::test_server_writes_and_reloads_history PASSED      [ 77%]</text>
+<text x="14" y="794" fill="#3fb950">tests/test_pythia.py::test_demo_is_fictional_and_consistent PASSED       [ 79%]</text>
+<text x="14" y="812" fill="#3fb950">tests/test_pythia.py::test_each_device_keeps_its_own_recent_queries PASSED [ 81%]</text>
+<text x="14" y="830" fill="#3fb950">tests/test_pythia.py::test_dashboard_device_queries PASSED               [ 84%]</text>
+<text x="14" y="848" fill="#3fb950">tests/test_pythia.py::test_cli_check_status_and_update PASSED            [ 86%]</text>
+<text x="14" y="866" fill="#3fb950">tests/test_pythia.py::test_cli_refuses_a_settings_file_that_is_missing_or_broken PASSED [ 88%]</text>
+<text x="14" y="884" fill="#3fb950">tests/test_pythia.py::test_a_broken_custom_file_is_kept_not_lost[{"block": ["a.com",]}] PASSED [ 90%]</text>
+<text x="14" y="902" fill="#3fb950">tests/test_pythia.py::test_a_broken_custom_file_is_kept_not_lost[["a.com"]] PASSED [ 93%]</text>
+<text x="14" y="920" fill="#3fb950">tests/test_pythia.py::test_a_broken_custom_file_is_kept_not_lost[{"block": "a.com"}] PASSED [ 95%]</text>
+<text x="14" y="938" fill="#3fb950">tests/test_pythia.py::test_a_broken_custom_file_is_kept_not_lost[\xff] PASSED [ 97%]</text>
+<text x="14" y="956" fill="#3fb950">tests/test_pythia.py::test_custom_entries_are_cleaned_like_dashboard_entries PASSED [100%]</text>
+<text x="14" y="974" fill="#e6edf3"></text>
+<text x="14" y="992" fill="#3fb950">============================== 44 passed in 2.48s ==============================</text>
 </g></svg>

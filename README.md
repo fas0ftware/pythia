@@ -1,7 +1,7 @@
 # Pythia
 
 [![CI](https://github.com/fas0ftware/pythia/actions/workflows/ci.yml/badge.svg)](https://github.com/fas0ftware/pythia/actions/workflows/ci.yml)
-![Version](https://img.shields.io/badge/version-0.5.0-blue)
+![Version](https://img.shields.io/badge/version-0.5.1-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 
@@ -119,6 +119,12 @@ still there after a busy laptop has filled the shared list; `GET /api/device?cli
 gives the same list as JSON. Up to 64 devices; the one heard from least recently is dropped
 first. Memory only, like the shared list.
 
+Your own *allow* and *block* entries live in `~/.local/share/pythia/custom.json`, which you
+may also edit by hand. Entries are cleaned the same way as on the dashboard (`*.Ads.COM.`
+becomes `ads.com`; IP addresses and junk are dropped). If the file cannot be read, for
+example after a stray comma, Pythia says so on startup and copies it to
+`custom.json.broken` before the next dashboard edit rewrites it, so your list is never lost.
+
 The hourly and daily counts are kept in `history.json` next to the status file (31 days,
 counts only), so the charts survive a restart.
 
@@ -196,7 +202,8 @@ The tests cover the wire format (blocked answers, malformed packets including
 compression loops), TTL aging, list formats and the most-specific-wins rule, keeping
 the old list when a download is bad, the cache, the rate limiter, the open-resolver
 guard, IPv4-mapped clients, `ANY`, pause, upstream failure and spoofed answers, the
-home-network check, the dashboard's rules and guards, and a real UDP and TCP round
+home-network check, the dashboard's rules and guards, a broken `custom.json`,
+the command line (`check`, `status`, `update-lists`, a missing settings file), and a real UDP and TCP round
 trip through Pythia to a fake upstream on loopback. CI also starts the server and asks
 a real upstream through it.
 
