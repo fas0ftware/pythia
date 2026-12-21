@@ -10,12 +10,13 @@ import secrets
 import socket
 import ssl
 import struct
+import sys
 import threading
 import time
 from pathlib import Path
 
 from . import __version__, dns
-from .blocklist import Lists
+from .blocklist import Lists, normalize
 from .cache import Cache
 from .config import Server, Settings, history_path
 from .stats import Stats
@@ -459,13 +460,41 @@ def custom_path(s: Settings) -> Path:
     return s.data_dir / "custom.json"
 
 
+def _names(data: dict, key: str) -> set[str]:
+    items = data.get(key, [])
+    if not isinstance(items, list):
+        raise ValueError(f'"{key}" must be a list of names')
+    return {n for n in (normalize(x) for x in items if isinstance(x, str)) if n}
+
+
 def load_custom(app: Pythia) -> None:
+    """Read the user's own allow and block entries. A file that cannot be read
+    is copied to custom.json.broken first: the next edit on the dashboard
+    rewrites custom.json, and the user's hand-made list must not vanish."""
+    path = custom_path(app.s)
     try:
-        data = json.loads(custom_path(app.s).read_text())
-    except (OSError, ValueError):
+        text = path.read_text()
+    except FileNotFoundError:
         return
-    app.lists.allow = set(data.get("allow", []))
-    app.lists.custom_block = set(data.get("block", []))
+    except (OSError, UnicodeDecodeError) as exc:
+        print(f"pythia: cannot read {path}: {exc}", file=sys.stderr, flush=True)
+        return
+    try:
+        data = json.loads(text)
+        if not isinstance(data, dict):
+            raise ValueError("expected an object with \"allow\" and \"block\" lists")
+        allow, block = _names(data, "allow"), _names(data, "block")
+    except ValueError as exc:
+        broken = path.with_name(path.name + ".broken")
+        try:
+            broken.write_text(text)
+            kept = f"; kept a copy in {broken}"
+        except OSError:
+            kept = ""
+        print(f"pythia: {path} is not valid ({exc}){kept}", file=sys.stderr, flush=True)
+        return
+    app.lists.allow = allow
+    app.lists.custom_block = block
 
 
 def save_custom(app: Pythia) -> None:

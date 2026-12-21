@@ -713,3 +713,64 @@ def test_dashboard_device_queries(web):
     assert call(port, "/api/device")[0] == 400
     assert call(port, "/api/device?client=" + "1" * 65)[0] == 400
     assert call(port, "/api/device?client=127.0.0.1", host="evil.example")[0] == 403
+
+
+# --- command line and the user's own lists ---------------------------------------------------
+
+def cli(tmp_path, *args, capsys):
+    from pythia.__main__ import main
+    conf = tmp_path / "p.toml"
+    if not conf.exists():
+        conf.write_text(f'data_dir = "{tmp_path}/data"\nstatus_file = "{tmp_path}/state/status.json"\nlists = []\n')
+    code = main(["--config", str(conf), *args])
+    out = capsys.readouterr()
+    return code, out.out, out.err
+
+
+def test_cli_check_status_and_update(tmp_path, capsys):
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "custom.json").write_text('{"block": ["Ads.Example.com."], "allow": ["ok.ads.example.com"]}')
+    assert cli(tmp_path, "check", "x.ads.example.com", capsys=capsys)[:2] == (1, "x.ads.example.com: BLOCKED by ads.example.com\n")
+    code, out, _ = cli(tmp_path, "check", "OK.ads.example.com", capsys=capsys)
+    assert code == 0 and "allowed (allow entry ok.ads.example.com)" in out
+    assert cli(tmp_path, "check", "not a name!", capsys=capsys)[0] == 2
+    code, _, err = cli(tmp_path, "status", capsys=capsys)
+    assert code == 1 and "no status yet" in err
+    (tmp_path / "state").mkdir()
+    (tmp_path / "state" / "status.json").write_text('{"queries": 3}')
+    assert cli(tmp_path, "status", capsys=capsys)[:2] == (0, '{\n  "queries": 3\n}\n')
+    assert cli(tmp_path, "update-lists", capsys=capsys)[:2] == (0, "1 domains in total\n")
+
+
+def test_cli_refuses_a_settings_file_that_is_missing_or_broken(tmp_path, capsys):
+    from pythia.__main__ import main
+    code = main(["--config", str(tmp_path / "typo.toml"), "status"])
+    assert code == 2 and "no such settings file" in capsys.readouterr().err
+    (tmp_path / "bad.toml").write_text("lists = [")
+    assert main(["--config", str(tmp_path / "bad.toml"), "status"]) == 2
+    (tmp_path / "bin.toml").write_bytes(b"\xff\xfe")
+    assert main(["--config", str(tmp_path / "bin.toml"), "status"]) == 2
+
+
+@pytest.mark.parametrize("text", ['{"block": ["a.com",]}', '["a.com"]', '{"block": "a.com"}', "\xff"])
+def test_a_broken_custom_file_is_kept_not_lost(tmp_path, capsys, text):
+    p, _ = make()
+    p.s.data_dir = tmp_path
+    path = server.custom_path(p.s)
+    path.write_bytes(text.encode("latin-1") if text == "\xff" else text.encode())
+    server.load_custom(p)                       # must not raise
+    assert p.lists.custom_block == set() and "pythia:" in capsys.readouterr().err
+    if text != "\xff":
+        assert (tmp_path / "custom.json.broken").read_text() == text
+    p.lists.custom_block.add("b.com")
+    server.save_custom(p)                       # the dashboard's next edit rewrites the file
+    if text != "\xff":
+        assert (tmp_path / "custom.json.broken").read_text() == text, "the user's version survives"
+
+
+def test_custom_entries_are_cleaned_like_dashboard_entries(tmp_path):
+    p, _ = make()
+    p.s.data_dir = tmp_path
+    server.custom_path(p.s).write_text('{"block": ["*.Tracker.NET.", "", 7, "1.2.3.4", "bad name"], "allow": []}')
+    server.load_custom(p)
+    assert p.lists.custom_block == {"tracker.net"} and p.lists.allow == set()

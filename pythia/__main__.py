@@ -91,6 +91,9 @@ def main(argv=None) -> int:
         except KeyboardInterrupt:
             pass
         return 0
+    if args.config and not args.config.exists():
+        print(f"pythia: {args.config}: no such settings file", file=sys.stderr)
+        return 2
     try:
         settings = config.load(args.config)
     except config.ConfigError as exc:

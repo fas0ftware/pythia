@@ -115,7 +115,7 @@ def load(path: Path | None = None) -> Settings:
         return Settings()
     try:
         raw = tomllib.loads(path.read_text())
-    except tomllib.TOMLDecodeError as exc:
+    except (OSError, UnicodeDecodeError, tomllib.TOMLDecodeError) as exc:
         raise ConfigError(f"{path}: {exc}") from None
     return parse(raw)
 
