@@ -19,3 +19,6 @@ packages = ["pythia"]
 
 [tool.setuptools.package-data]
 pythia = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
